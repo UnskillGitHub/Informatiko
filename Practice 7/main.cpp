@@ -23,7 +23,7 @@ int main() {
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < n; j++) {
             if ((i + j) % 2 == 0) {
-                cells[i][j].setFillColor(sf::Color::Green); // меняем Blue на Green
+                cells[i][j].setFillColor(sf::Color::Green);
             }
         }
     }
