@@ -1,9 +1,9 @@
-def get_sum(arr):
-    return sum(arr)
+def count_negative(arr):
+    return sum(1 for x in arr if x < 0)
 
 
 def print_arrays(a, b):
-    if get_sum(a) <= get_sum(b):
+    if count_negative(a) >= count_negative(b):
         print(*a)
         print(*b)
     else:
