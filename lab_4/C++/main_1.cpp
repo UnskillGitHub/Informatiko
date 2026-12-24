@@ -1,38 +1,40 @@
 ﻿#include <iostream>
 
-void computeTotal(const int* arr, int count, int* res) {
-    *res = 0;
-    for (int idx = 0; idx < count; ++idx) *res += arr[idx];
+void countNegative(const int* a, int n, int* out) {
+    *out = 0;
+    for (int i = 0; i < n; ++i) {
+        if (a[i] < 0) ++(*out);
+    }
 }
 
-bool isFirstBeforeSecond(int firstSum, int secondSum) {
-    return firstSum <= secondSum;
+bool chooseFirst(int negA, int negB) {
+    return negA >= negB;
 }
 
-void showElements(const int* arr, int count) {
-    for (int idx = 0; idx < count; ++idx) std::cout << arr[idx] << ' ';
+void printArray(const int* a, int n) {
+    for (int i = 0; i < n; ++i) std::cout << a[i] << ' ';
     std::cout << '\n';
 }
 
 int main() {
-    int first[5], second[4];
-    for (int idx = 0; idx < 5; ++idx) std::cin >> first[idx];
-    for (int idx = 0; idx < 4; ++idx) std::cin >> second[idx];
+    int a[5], b[5];
+    for (int i = 0; i < 5; ++i) std::cin >> a[i];
+    for (int i = 0; i < 5; ++i) std::cin >> b[i];
 
-    int totalA, totalB;
-    computeTotal(first, 5, &totalA);
-    computeTotal(second, 4, &totalB);
+    int negA, negB;
+    countNegative(a, 5, &negA);
+    countNegative(b, 5, &negB);
 
-    if (isFirstBeforeSecond(totalA, totalB)) {
-        showElements(first, 5);
-        showElements(second, 4);
-    }
-    else {
-        showElements(second, 4);
-        showElements(first, 5);
+    if (chooseFirst(negA, negB)) {
+        printArray(a, 5);
+        printArray(b, 5);
+    } else {
+        printArray(b, 5);
+        printArray(a, 5);
     }
     return 0;
 }
+
 
 /*
  /\__/\
