@@ -1,18 +1,21 @@
-﻿#include <iostream>
+#include <iostream>
 #include <set>
+#include <clocale>
 
-bool findMinInUnion(const std::set<int>* a, const std::set<int>* b, int* minVal) {
-    std::set<int> res = *a;
-    res.insert(b->begin(), b->end());
+std::set<int> filterUnionRange(const std::set<int>* a, const std::set<int>* b) {
+    std::set<int> united = *a;
+    united.insert(b->begin(), b->end());
 
-    if (res.empty()) return false;
-
-    *minVal = *res.begin();
-    return true;
+    std::set<int> res;
+    for (int x : united) {
+        if (x >= -10 && x <= 10) res.insert(x);
+    }
+    return res;
 }
 
 int main() {
     setlocale(LC_ALL, "Russian");
+
     int n, m, x;
     std::set<int> a, b;
 
@@ -28,13 +31,12 @@ int main() {
         b.insert(x);
     }
 
-    int minElement;
-    if (findMinInUnion(&a, &b, &minElement)) {
-        std::cout << minElement << '\n';
-    }
-    else {
+    std::set<int> ans = filterUnionRange(&a, &b);
+    if (ans.empty()) {
         std::cout << "Пустое множество\n";
+    } else {
+        for (int v : ans) std::cout << v << ' ';
+        std::cout << '\n';
     }
-
     return 0;
 }
